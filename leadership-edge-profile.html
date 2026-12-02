@@ -1,0 +1,493 @@
+<title>Leadership Edge Profile</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: sticky top nav, one centered 920px column; report = stacked sections; team = wide tables in scroll containers */
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --ink:#172033; --muted:#596379; --line:#dbe0e8;
+  --accent:#2c5a88; --accent-soft:#e3ecf6; --teal:#1d7568; --teal-soft:#dff1ed;
+  --good:#2f7d46; --good-soft:#e2f2e6; --warn:#a2650c; --warn-soft:#fbefd9; --mid:#5d6b82; --mid-soft:#eceff4;
+  --display:"Sora","Segoe UI",system-ui,sans-serif; --body:"Inter","Segoe UI",system-ui,sans-serif; --mono:"JetBrains Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f141c; --surface:#172030; --ink:#e5e9f0; --muted:#9ba5b7; --line:#2b3546;
+  --accent:#86b0dd; --accent-soft:#1f3047; --teal:#63c3b3; --teal-soft:#173632;
+  --good:#7ccf92; --good-soft:#1b3424; --warn:#e8b45f; --warn-soft:#3a2c14; --mid:#a8b3c5; --mid-soft:#232d3c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f141c; --surface:#172030; --ink:#e5e9f0; --muted:#9ba5b7; --line:#2b3546;
+  --accent:#86b0dd; --accent-soft:#1f3047; --teal:#63c3b3; --teal-soft:#173632;
+  --good:#7ccf92; --good-soft:#1b3424; --warn:#e8b45f; --warn-soft:#3a2c14; --mid:#a8b3c5; --mid-soft:#232d3c; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:2rem;font-weight:700}
+h2{font-size:1.35rem;font-weight:600}
+h3{font-size:1.02rem;font-weight:600}
+p{margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in,.wrap{max-width:920px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top-in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding-block:10px}
+.brand{font-family:var(--display);font-weight:700;font-size:1rem;display:flex;align-items:center;gap:8px}
+.brand svg{flex:none}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-weight:500;padding:6px 12px;border-radius:6px;font-size:.92rem}
+nav a:hover{color:var(--ink);background:var(--mid-soft)}
+nav a[aria-current="page"]{color:var(--accent);background:var(--accent-soft)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{padding-block:28px 64px;display:grid;gap:28px}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.lede{color:var(--muted);max-width:65ch;font-size:1.02rem}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.grid2>*{min-width:0}
+.btn{font:inherit;font-weight:600;border:1px solid var(--accent);background:var(--accent);color:var(--surface);padding:10px 18px;border-radius:8px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.note{font-size:.85rem;color:var(--muted)}
+.chip{display:inline-block;font-size:.75rem;font-weight:600;padding:2px 9px;border-radius:99px;letter-spacing:.02em}
+.chip.good{background:var(--good-soft);color:var(--good)} .chip.warn{background:var(--warn-soft);color:var(--warn)} .chip.mid{background:var(--mid-soft);color:var(--mid)}
+.chip.acc{background:var(--accent-soft);color:var(--accent)} .chip.teal{background:var(--teal-soft);color:var(--teal)}
+.banner{background:var(--warn-soft);color:var(--warn);padding:10px 14px;border-radius:8px;font-size:.9rem;font-weight:500}
+/* overview */
+.layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.layer{border-top:3px solid var(--accent);background:var(--surface);border-radius:0 0 10px 10px;padding:18px;display:grid;gap:8px;align-content:start}
+.layer.m{border-color:var(--teal)} .layer.c{border-color:var(--warn)}
+.layer ul{margin:0;padding-left:18px;color:var(--muted);font-size:.92rem}
+/* assessment */
+.prog{height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.prog>i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.q{display:grid;gap:10px;padding:16px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.q p{font-weight:500}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.scale label{display:grid;place-items:center;text-align:center;font-size:.78rem;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:8px 4px;cursor:pointer;min-height:44px;line-height:1.2}
+.scale input{position:absolute;opacity:0;pointer-events:none}
+.scale label:has(input:checked){background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:600}
+.q.missing p{color:var(--warn)}
+.field{display:grid;gap:6px}
+.field label{font-weight:600;font-size:.9rem}
+.field input,textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+/* report */
+.hero{display:grid;gap:10px}
+.arch{font-family:var(--display);font-size:2.1rem;font-weight:700;color:var(--accent)}
+.dim{display:grid;gap:10px;padding:18px 0;border-bottom:1px solid var(--line)}
+.dim:last-child{border-bottom:0}
+.dimhead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;align-items:baseline}
+.track{position:relative;height:28px}
+.track .bar{position:absolute;left:0;right:0;top:12px;height:4px;background:linear-gradient(90deg,var(--teal),var(--line) 50%,var(--accent));border-radius:99px;opacity:.55}
+.track .mid{position:absolute;left:50%;top:6px;width:1px;height:16px;background:var(--muted)}
+.track .dot{position:absolute;top:4px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--ink);border:3px solid var(--surface);box-shadow:0 0 0 1px var(--ink)}
+.poles{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);font-weight:500}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;font-size:.9rem}
+.trio>div{min-width:0}
+.trio b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:2px}
+.mot{display:grid;grid-template-columns:7.5rem 1fr 2.5rem;gap:10px;align-items:center;padding:6px 0}
+.mot .m-bar{height:10px;background:var(--mid-soft);border-radius:99px;overflow:hidden}
+.mot .m-bar i{display:block;height:100%;background:var(--teal);border-radius:99px}
+.mot.dim2 .m-bar i{background:var(--mid)}
+.mot span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-size:.85rem;color:var(--muted)}
+.cap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.cap:last-child{border-bottom:0}
+.cap .pips{grid-column:1/-1;display:flex;gap:4px}
+.cap .pips i{flex:1;height:6px;border-radius:2px;background:var(--line)}
+.cap .pips i.on{background:var(--accent)}
+.focus{display:grid;gap:14px}
+.focus-item{border-left:3px solid var(--warn);padding:4px 0 4px 16px;display:grid;gap:8px}
+.focus-item ol{margin:0;padding-left:20px;font-size:.92rem}
+.focus-item .qq{font-style:italic;color:var(--muted);font-size:.92rem}
+.flag{background:var(--mid-soft);border-radius:8px;padding:12px 14px;font-size:.92rem}
+.code{font-family:var(--mono);font-size:.78rem;word-break:break-all;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;user-select:all}
+/* team */
+.tmap{display:grid;gap:18px}
+.tdim .track{height:52px}
+.tdim .track .bar{top:24px}
+.tdim .track .mid{top:16px;height:20px}
+.pdot{position:absolute;width:28px;height:28px;margin-left:-14px;border-radius:50%;display:grid;place-items:center;font-size:.68rem;font-weight:700;color:var(--surface);background:var(--accent);border:2px solid var(--surface)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+td.hi{background:var(--teal-soft);color:var(--teal);font-weight:700}
+td.b-good{color:var(--good);font-weight:600} td.b-warn{color:var(--warn);font-weight:700;background:var(--warn-soft)}
+td.avg{font-weight:700}
+.insights{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.insights li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:.93rem}
+.insights li b{display:block;margin-bottom:2px}
+.roster{display:flex;flex-wrap:wrap;gap:8px}
+.roster span{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:3px 10px 3px 3px;font-size:.85rem}
+.roster i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:.62rem;font-weight:700;color:var(--surface);background:var(--accent)}
+@media (max-width:560px){h1{font-size:1.6rem}.arch{font-size:1.6rem}.scale label{font-size:.68rem}.mot{grid-template-columns:6rem 1fr 2.2rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="top"><div class="top-in">
+  <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="var(--accent)" stroke-width="2"/><path d="M12 4 L14.5 12 L12 20 L9.5 12 Z" fill="var(--teal)"/></svg>Leadership Edge Profile</div>
+  <nav aria-label="Sections">
+    <a href="#overview" data-v="overview">Overview</a>
+    <a href="#assess" data-v="assess">Take the assessment</a>
+    <a href="#report" data-v="report">Report</a>
+    <a href="#team" data-v="team">Team view</a>
+  </nav>
+</div></header>
+
+<main>
+<section id="v-overview" class="wrap">
+  <div class="hero">
+    <p class="eyebrow">Leadership development assessment</p>
+    <h1>How you lead, what drives you, and where to grow next</h1>
+    <p class="lede">A 15-minute self-assessment in three layers. It shows a leader's natural behavioral style, ranks what motivates them, and turns their self-rated leadership capabilities into specific focus areas. Use it with one client or combine results across a high-potential cohort.</p>
+    <div class="row"><a class="btn" href="#assess" style="text-decoration:none">Start the assessment</a><a class="btn ghost" href="#report" style="text-decoration:none">See an example report</a></div>
+  </div>
+  <div class="layers">
+    <div class="layer"><span class="eyebrow">Layer 1 · 20 items</span><h3>Behavioral style</h3><p class="note">How someone naturally works. Four bipolar scales, 0 to 100, with neither end better than the other.</p>
+      <ul><li><b>Command</b>: collaborative ↔ directive</li><li><b>Connection</b>: reserved ↔ expressive</li><li><b>Pace</b>: steady ↔ urgent</li><li><b>Structure</b>: flexible ↔ precise</li></ul></div>
+    <div class="layer m"><span class="eyebrow">Layer 2 · 21 items</span><h3>Motivational drivers</h3><p class="note">What energizes them. Seven drivers scored relative to the person's own average, so the ranking shows priority, not just enthusiasm.</p>
+      <ul><li>Achievement · Autonomy · Influence</li><li>Mastery · Stability</li><li>Purpose · Connection</li></ul></div>
+    <div class="layer c"><span class="eyebrow">Layer 3 · 18 items</span><h3>Leadership capabilities</h3><p class="note">How often they practice six core leadership behaviors. The lowest-rated become development priorities with actions and coaching questions.</p>
+      <ul><li>Strategic Thinking · Decisive Judgment</li><li>Developing Others · Influence &amp; Communication</li><li>Execution &amp; Accountability · Self-Awareness &amp; Composure</li></ul></div>
+  </div>
+  <div class="panel grid2">
+    <div><h3>For one leader</h3><p class="note">They take the assessment, you get a full report with style, drivers, focus areas, and coaching questions to open your debrief.</p></div>
+    <div><h3>For a team or cohort</h3><p class="note">Each person copies a short results code at the end. Paste all codes into Team view to see style spread, shared drivers, and team-wide capability gaps.</p></div>
+  </div>
+  <p class="note">This is a development tool. It has not been validated for selection, so use it for coaching and growth conversations, not hiring or promotion decisions.</p>
+</section>
+
+<section id="v-assess" class="wrap" hidden>
+  <div class="hero">
+    <p class="eyebrow" id="stepLabel">Step 1 of 4</p>
+    <h2 id="stepTitle">About you</h2>
+    <p class="lede" id="stepHelp"></p>
+    <div class="prog"><i id="progBar" style="width:0%"></i></div>
+  </div>
+  <form id="assessForm" class="panel" novalidate></form>
+  <div class="row">
+    <button class="btn ghost" id="backBtn" type="button">Back</button>
+    <button class="btn" id="nextBtn" type="button">Continue</button>
+    <span class="note" id="formMsg" role="status"></span>
+  </div>
+</section>
+
+<section id="v-report" class="wrap" hidden></section>
+
+<section id="v-team" class="wrap" hidden>
+  <div class="hero">
+    <p class="eyebrow">Team &amp; cohort view</p>
+    <h1>See the team side by side</h1>
+    <p class="lede">Paste one results code per line. Each participant gets their code at the end of their report.</p>
+  </div>
+  <div class="panel" style="display:grid;gap:12px">
+    <div class="field"><label for="teamCodes">Results codes</label><textarea id="teamCodes" rows="5" spellcheck="false" placeholder="LEP1.eyJu..."></textarea></div>
+    <div class="row">
+      <button class="btn" id="teamBuild" type="button">Build team view</button>
+      <button class="btn ghost" id="teamMine" type="button" hidden>Add my result</button>
+      <button class="btn ghost" id="teamSample" type="button">Load example team</button>
+      <span class="note" id="teamMsg" role="status"></span>
+    </div>
+  </div>
+  <div id="teamOut" style="display:grid;gap:28px"></div>
+</section>
+</main>
+
+<script>
+/* ===== FRAMEWORK CONTENT ===== */
+const DIMS=[
+ {key:"command",name:"Command",low:"Collaborative",high:"Directive",mid:"Adaptive",
+  what:"How you drive outcomes, make calls, and handle disagreement.",
+  items:[["I take charge when a group lacks direction.",0],["I'm comfortable challenging a senior leader's idea in the moment.",0],["I prefer to reach agreement before pushing a decision forward.",1],["I'd rather make a call and adjust than wait for full buy-in.",0],["I tend to soften my position to keep the peace.",1]],
+  t:{high:{s:"Moves groups to decisions, comfortable with conflict, clear about expectations.",r:"Can overrun quieter voices or decide before others are bought in.",x:"Ask two questions before offering your view in meetings this month."},
+     low:{s:"Builds buy-in, creates psychological safety, brings others into decisions.",r:"May delay hard calls or soften feedback until it loses its point.",x:"Lead with your recommendation, then invite challenge."},
+     mid:{s:"Shifts between leading from the front and building consensus as the situation needs.",r:"Others may not know which mode you're in.",x:"Say whether you're deciding, consulting, or delegating before each discussion."}}},
+ {key:"connection",name:"Connection",low:"Reserved",high:"Expressive",mid:"Balanced",
+  what:"How you communicate, build relationships, and persuade.",
+  items:[["I get energy from meeting new people and building my network.",0],["I think out loud and enjoy brainstorming with others.",0],["I prefer to prepare my thoughts in writing before sharing them.",1],["People warm up to me quickly.",0],["Long stretches of independent, heads-down work suit me best.",1]],
+  t:{high:{s:"Builds rapport fast, energizes teams, persuades through relationships.",r:"Can talk through ideas others need to see written down, and may overcommit.",x:"Follow key conversations with a two-line written recap."},
+     low:{s:"Thoughtful, precise communication. A strong listener who stays focused.",r:"Visibility and influence can lag behind actual contribution.",x:"Share one work-in-progress idea each week before it's polished."},
+     mid:{s:"Reads the room and moves between social energy and focused work.",r:"May default to whichever mode is easier instead of what the moment needs.",x:"Before key meetings, decide whether to lead the energy or hold back and listen."}}},
+ {key:"pace",name:"Pace",low:"Steady",high:"Urgent",mid:"Measured",
+  what:"Your preferred speed, appetite for change, and tolerance for routine.",
+  items:[["I get restless when work becomes routine.",0],["I'm comfortable juggling priorities that shift week to week.",0],["I do my best work when I can finish one thing before starting the next.",1],["I push for quick action, even when the path isn't fully clear.",0],["Frequent changes in direction drain me.",1]],
+  t:{high:{s:"Creates momentum, thrives in change, acts quickly.",r:"Can start more than the team can finish and cause change fatigue in others.",x:"Before launching a new priority, name what stops."},
+     low:{s:"Consistent and dependable. Sees work through and steadies others during change.",r:"May slow necessary change or stay too long in deliberation.",x:"Set a decision deadline when you start evaluating options."},
+     mid:{s:"Balances momentum with follow-through.",r:"May not push hard enough in a crisis or hold steady enough in chaos.",x:"Notice which way pressure pulls you and decide on purpose."}}},
+ {key:"structure",name:"Structure",low:"Flexible",high:"Precise",mid:"Pragmatic",
+  what:"Your relationship with detail, process, rules, and quality standards.",
+  items:[["I notice errors and inconsistencies that others miss.",0],["I like clear processes, standards, and defined expectations.",0],["I'm comfortable acting on a rough plan and filling in details later.",1],["I double-check my work before I hand it off.",0],["Rules and procedures often slow good people down.",1]],
+  t:{high:{s:"High standards, reliable systems, less risk and rework.",r:"Can over-manage details or slow down waiting for certainty.",x:"Agree on what 'good enough' means with your team before work starts."},
+     low:{s:"Comfortable with ambiguity, improvises well, sees the big picture.",r:"Details and handoffs can slip, and others may lack clarity.",x:"Partner with a detail-minded colleague on handoffs and write decisions down."},
+     mid:{s:"Applies structure where it matters and flexes where it doesn't.",r:"Standards may vary by mood or workload.",x:"Name the two or three non-negotiable standards for your team."}}}
+];
+const MOTS=[
+ {key:"ach",name:"Achievement",items:["Hitting an ambitious goal I set for myself.","Seeing clear, measurable results from my work.","Outperforming a target or a competitor."],engage:"Set stretch targets and keep progress visible. Celebrate wins with numbers.",drain:"Vague goals and no scoreboard."},
+ {key:"aut",name:"Autonomy",items:["Deciding for myself how to get the work done.","Working with minimal check-ins or approvals.","Owning my own schedule and priorities."],engage:"Agree on outcomes, then step back from the how.",drain:"Close oversight and approvals on small things."},
+ {key:"inf",name:"Influence",items:["Shaping decisions that affect the wider organization.","Being in the room where strategy is set.","Having my ideas recognized and adopted."],engage:"Include them in decision forums and give them a visible initiative to own.",drain:"Learning about decisions after they're made."},
+ {key:"mas",name:"Mastery",items:["Learning a new skill or field from scratch.","Becoming the go-to expert in something.","Solving a complex problem nobody has cracked yet."],engage:"Offer complex problems, learning budget, and expert-level projects.",drain:"Repetitive work with no learning curve."},
+ {key:"sta",name:"Stability",items:["Knowing clearly what's expected of me.","Having a predictable path and steady role.","Working in an environment without sudden surprises."],engage:"Be clear about expectations, timelines, and what's changing and why.",drain:"Sudden pivots and unclear roles."},
+ {key:"pur",name:"Purpose",items:["Knowing my work makes a real difference for people.","Working for a mission I believe in.","Making choices that match my personal values."],engage:"Connect each assignment to the mission and the people it serves.",drain:"Work that feels disconnected from impact."},
+ {key:"con",name:"Connection",items:["Being part of a close, trusting team.","Collaborating with people I enjoy.","Feeling that I belong where I work."],engage:"Build in team time and collaborative projects. Protect trust.",drain:"Isolation or constant conflict."}
+];
+const CAPS=[
+ {key:"str",name:"Strategic Thinking",items:["I connect my team's work to where the organization is heading in the next 1–3 years.","I set aside time to think about trends and risks beyond this quarter.","I can explain the reasoning behind our priorities without pointing to my boss."],
+  acts:["Block 60 minutes every other week for thinking beyond this quarter.","Ask your manager what concerns them most and connect it to your team's plan.","Rewrite your team's priorities as three \"because\" statements."],q:"What will your team need to be great at 18 months from now that it isn't today?"},
+ {key:"dec",name:"Decisive Judgment",items:["I make timely decisions with incomplete information.","I name the trade-offs openly when I make a call.","I revisit and own decisions that didn't work out."],
+  acts:["Use a 70% rule: decide when you have about 70% of the information you'd like.","Write down the trade-off before each significant decision.","Run a 15-minute after-action review on one decision each month."],q:"Which decision are you sitting on right now, and what is waiting costing?"},
+ {key:"dev",name:"Developing Others",items:["I hold development conversations that are separate from status updates.","I delegate stretch work even when I could do it faster myself.","I give specific, timely feedback, both positive and corrective."],
+  acts:["Hold a monthly career conversation with each direct report, separate from 1:1s.","Delegate one task you're best at to someone who would grow from it.","Use situation, behavior, impact (SBI) for every piece of feedback this week."],q:"Who on your team is ready for more, and what are you holding onto?"},
+ {key:"inf",name:"Influence & Communication",items:["I tailor my message to what each audience cares about.","I build support for ideas before I need it.","I listen to understand before I respond."],
+  acts:["Map stakeholders for your next proposal and note what each one cares about.","Meet with two key stakeholders before any big ask.","In your next three hard conversations, summarize the other view before responding."],q:"Whose support will you need in six months that you haven't invested in yet?"},
+ {key:"exe",name:"Execution & Accountability",items:["I turn goals into clear owners, milestones, and measures.","I follow up on commitments without needing a reminder.","I address missed expectations directly and early."],
+  acts:["Give every action item a single owner and a date.","Run a 15-minute weekly commitments review with your team.","Address any missed expectation within 48 hours."],q:"Where is accountability unclear on your team today?"},
+ {key:"sel",name:"Self-Awareness & Composure",items:["I stay calm and clear-headed under pressure.","I actively ask for feedback on my own leadership.","I notice how my stress and mood affect my team."],
+  acts:["Ask three people: \"What's one thing I could do differently as a leader?\"","Learn your early stress signals and pause before responding when they show up.","End each day with a two-minute reflection: what went well, what you'd change."],q:"How does your team experience you on your hardest day?"}
+];
+const SCALES={
+  b:["Strongly disagree","Disagree","Neutral","Agree","Strongly agree"],
+  m:["Not at all","A little","Somewhat","Very","Extremely"],
+  c:["Rarely","Sometimes","Often","Usually","Almost always"]
+};
+
+/* ===== ITEM LIST (behavior items interleaved across dimensions) ===== */
+const BITEMS=[];for(let i=0;i<5;i++)DIMS.forEach((d,di)=>BITEMS.push({id:`b${di}_${i}`,text:d.items[i][0]}));
+const MITEMS=[];for(let i=0;i<3;i++)MOTS.forEach((m,mi)=>MITEMS.push({id:`m${mi}_${i}`,text:m.items[i]}));
+const CITEMS=[];CAPS.forEach((c,ci)=>c.items.forEach((t,i)=>CITEMS.push({id:`c${ci}_${i}`,text:t})));
+const STEPS=[
+  {title:"About you",help:"Your name appears on your report and in team view. Answer the rest as you are at work today, not how you think you should be."},
+  {title:"Behavioral style",help:"How much do you agree with each statement? Go with your first instinct.",items:BITEMS,scale:"b"},
+  {title:"Motivational drivers",help:"How much does each of these energize you at work?",items:MITEMS,scale:"m"},
+  {title:"Leadership capabilities",help:"How often do you actually do each of these today?",items:CITEMS,scale:"c"}
+];
+
+/* ===== STATE (in-progress answers kept in this browser only) ===== */
+let A={}, step=0, current=null;
+function save(){try{localStorage.setItem("lep-answers",JSON.stringify({A,step}));if(current)localStorage.setItem("lep-result",encode(current))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem("lep-answers")||"null");if(s){A=s.A||{};step=s.step||0}const r=localStorage.getItem("lep-result");if(r)current=decode(r)}catch(e){}}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ===== SCORING ===== */
+function score(){
+  const b=DIMS.map((d,di)=>{const v=d.items.map((it,i)=>{const x=+A[`b${di}_${i}`];return it[1]?6-x:x});const avg=v.reduce((a,c)=>a+c,0)/v.length;return Math.round((avg-1)/4*100)});
+  const m=MOTS.map((_,mi)=>Math.round([0,1,2].reduce((a,i)=>a+ +A[`m${mi}_${i}`],0)/3*10));
+  const c=CAPS.map((_,ci)=>Math.round([0,1,2].reduce((a,i)=>a+ +A[`c${ci}_${i}`],0)/3*10));
+  return {v:1,n:(A.name||"Participant").trim().slice(0,40),r:(A.role||"").trim().slice(0,60),b,m,c,d:new Date().toISOString().slice(0,10)};
+}
+// motivators shown relative to the person's own average, so the ranking reflects priority
+function relMot(m){const mean=m.reduce((a,c)=>a+c,0)/m.length;return m.map(x=>Math.max(4,Math.min(100,Math.round(50+(x-mean)*2.5))))}
+function pole(v){return v>=60?"high":v<=40?"low":"mid"}
+function poleLabel(d,v){return d[pole(v)]}
+function band(c){return c>=42?["Strength","good"]:c>=34?["Solid","mid"]:["Growth priority","warn"]}
+function archetype(b){
+  const ranked=DIMS.map((d,i)=>({d,v:b[i],dist:Math.abs(b[i]-50)})).sort((x,y)=>y.dist-x.dist);
+  const top=ranked.filter(x=>x.dist>=10);
+  if(!top.length)return "Adaptive Generalist";
+  return top.slice(0,2).map(x=>poleLabel(x.d,x.v)).join(" · ");
+}
+function initials(n){return n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join("")||"?"}
+
+/* ===== RESULTS CODE ===== */
+function encode(p){return "LEP1."+btoa(unescape(encodeURIComponent(JSON.stringify(p))))}
+function decode(s){
+  s=s.trim();if(!s.startsWith("LEP1."))throw new Error("not a results code");
+  const p=JSON.parse(decodeURIComponent(escape(atob(s.slice(5)))));
+  if(!Array.isArray(p.b)||p.b.length!==4||!Array.isArray(p.m)||p.m.length!==7||!Array.isArray(p.c)||p.c.length!==6)throw new Error("incomplete code");
+  return p;
+}
+
+/* ===== EXAMPLE DATA (clearly marked as examples) ===== */
+const SAMPLES=[
+  {v:1,n:"Jordan Example",r:"Regional Operations Manager",b:[78,64,72,30],m:[46,40,38,34,22,36,30],c:[38,44,28,40,30,32],d:"2026-12-01"},
+  {v:1,n:"Priya Example",r:"Clinical Program Director",b:[42,58,35,74],m:[34,30,30,40,38,48,42],c:[40,32,42,44,46,38],d:"2026-12-01"},
+  {v:1,n:"Marcus Example",r:"Sales Team Lead",b:[70,82,80,25],m:[48,38,44,30,20,30,40],c:[30,42,34,46,28,30],d:"2026-12-01"},
+  {v:1,n:"Dana Example",r:"Construction Project Manager",b:[60,35,45,80],m:[42,44,26,40,40,28,24],c:[34,40,30,28,46,36],d:"2026-12-01"},
+  {v:1,n:"Lee Example",r:"HR Business Partner",b:[30,68,48,55],m:[28,32,36,38,36,46,48],c:[36,28,44,42,34,44],d:"2026-12-01"}
+];
+
+/* ===== ASSESSMENT RENDERING ===== */
+const form=document.getElementById("assessForm");
+function renderStep(){
+  const s=STEPS[step];
+  document.getElementById("stepLabel").textContent=`Step ${step+1} of ${STEPS.length}`;
+  document.getElementById("stepTitle").textContent=s.title;
+  document.getElementById("stepHelp").textContent=s.help;
+  document.getElementById("backBtn").disabled=step===0;
+  document.getElementById("nextBtn").textContent=step===STEPS.length-1?"See my report":"Continue";
+  document.getElementById("formMsg").textContent="";
+  if(!s.items){
+    form.innerHTML=`<div style="display:grid;gap:16px">
+      <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" value="${esc(A.name||"")}" required></div>
+      <div class="field"><label for="f-role">Role and organization <span class="note">(optional)</span></label><input id="f-role" name="role" value="${esc(A.role||"")}"></div>
+      <p class="note">About 15 minutes, 59 statements. Your answers stay in this browser until you finish.</p></div>`;
+  }else{
+    const lab=SCALES[s.scale];
+    form.innerHTML=s.items.map((it,k)=>`<div class="q" id="q-${it.id}"><p>${k+1}. ${esc(it.text)}</p>
+      <div class="scale" role="radiogroup" aria-label="${esc(it.text)}">${lab.map((l,i)=>`<label><input type="radio" id="${it.id}-${i+1}" name="${it.id}" value="${i+1}" ${+A[it.id]===i+1?"checked":""}>${l}</label>`).join("")}</div></div>`).join("");
+  }
+  updateProg();
+}
+function updateProg(){
+  const all=[...BITEMS,...MITEMS,...CITEMS];const done=all.filter(it=>A[it.id]).length;
+  document.getElementById("progBar").style.width=Math.round(done/all.length*100)+"%";
+}
+form.addEventListener("input",e=>{const t=e.target;if(!t.name)return;A[t.name]=t.value;const q=document.getElementById("q-"+t.name);if(q)q.classList.remove("missing");updateProg();save()});
+form.addEventListener("submit",e=>e.preventDefault());
+document.getElementById("backBtn").onclick=()=>{if(step>0){step--;renderStep();save();window.scrollTo(0,0)}};
+document.getElementById("nextBtn").onclick=()=>{
+  const s=STEPS[step];const msg=document.getElementById("formMsg");
+  if(!s.items){if(!(A.name||"").trim()){msg.textContent="Add your name to continue.";document.getElementById("f-name").focus();return}}
+  else{const miss=s.items.filter(it=>!A[it.id]);if(miss.length){miss.forEach(it=>document.getElementById("q-"+it.id).classList.add("missing"));msg.textContent=`${miss.length} statement${miss.length>1?"s":""} still need an answer.`;document.getElementById("q-"+miss[0].id).scrollIntoView({block:"center"});return}}
+  if(step<STEPS.length-1){step++;renderStep();save();window.scrollTo(0,0)}
+  else{current=score();save();location.hash="report"}
+};
+
+/* ===== INDIVIDUAL REPORT ===== */
+function focusAreas(p){
+  // the two lowest capabilities, plus style-based watch-outs
+  const caps=CAPS.map((c,i)=>({c,v:p.c[i]})).sort((a,b)=>a.v-b.v).slice(0,2);
+  const [cmd,cnx,pace,str]=p.b, rm=relMot(p.m), topM=rm.map((v,i)=>({i,v})).sort((a,b)=>b.v-a.v).slice(0,3).map(x=>x.i);
+  const flags=[];
+  if(pace>=65&&str<=40)flags.push(["Ideas may outrun follow-through","High urgency with a flexible style can leave loose ends. Pair new initiatives with a named owner and a check-in date."]);
+  if(cmd>=65&&cnx<=40)flags.push(["Directness may land as abrupt","A direct, reserved style can read as cold. Add context and the reason behind a request before the ask."]);
+  if(cmd<=35)flags.push(["Hard calls may wait too long","A collaborative style is a strength until a decision stalls. Set a deadline for consensus, then decide."]);
+  if(str>=65&&pace<=40)flags.push(["Certainty can slow decisions","High standards with a steady pace may hold decisions for more data. Agree on what's enough to act."]);
+  if(cnx>=65&&str<=40)flags.push(["Relationships strong, details at risk","Energy and rapport may outpace documentation. Close loops in writing."]);
+  if(cmd>=65&&p.c[2]<34)flags.push(["Doing instead of developing","A directive style and low delegation together often mean the leader becomes the bottleneck."]);
+  if(topM.includes(1)&&p.c[2]<34)flags.push(["Independence may crowd out coaching","A strong pull toward autonomy can mean less time invested in others' growth."]);
+  if(topM.includes(4)&&pace<=40)flags.push(["Change may feel costly","Stability as a top driver with a steady pace means change initiatives need clear plans and timelines to stay energizing."]);
+  return {caps,flags};
+}
+function renderReport(){
+  const el=document.getElementById("v-report");
+  const p=current||SAMPLES[0], sample=!current;
+  const rm=relMot(p.m), mot=MOTS.map((m,i)=>({m,v:rm[i]})).sort((a,b)=>b.v-a.v);
+  const {caps,flags}=focusAreas(p), code=encode(p);
+  el.innerHTML=`
+  ${sample?`<p class="banner">This is an example report for a fictional leader. Take the assessment to see your own.</p>`:""}
+  <div class="hero">
+    <p class="eyebrow">Leadership Edge Profile · ${esc(p.d||"")}</p>
+    <h1>${esc(p.n)}</h1>${p.r?`<p class="lede">${esc(p.r)}</p>`:""}
+    <p class="arch">${esc(archetype(p.b))}</p>
+    <p class="lede">Primary style pattern, named for the two scales furthest from the midpoint. Top drivers: <b>${mot.slice(0,3).map(x=>x.m.name).join(", ")}</b>.</p>
+  </div>
+
+  <div class="panel"><p class="eyebrow">Layer 1</p><h2>Behavioral style</h2>
+  ${DIMS.map((d,i)=>{const v=p.b[i],t=d.t[pole(v)];return `<div class="dim">
+    <div class="dimhead"><h3>${d.name}: ${poleLabel(d,v)}</h3><span class="note">${v} / 100</span></div>
+    <p class="note">${d.what}</p>
+    <div class="track" aria-label="${d.name} score ${v} of 100"><div class="bar"></div><div class="mid"></div><div class="dot" style="left:${v}%"></div></div>
+    <div class="poles"><span>${d.low}</span><span>${d.high}</span></div>
+    <div class="trio"><div><b>Strengths</b>${t.s}</div><div><b>When overused</b>${t.r}</div><div><b>Stretch</b>${t.x}</div></div></div>`}).join("")}
+  </div>
+
+  <div class="panel"><p class="eyebrow">Layer 2</p><h2>Motivational drivers</h2>
+    <p class="note" style="margin:6px 0 12px">Ranked against this person's own average. The top three are what fuels them, and the bottom two are worth watching if a role leans heavily on them.</p>
+    ${mot.map((x,k)=>`<div class="mot ${k>=3?"dim2":""}"><span>${x.m.name}</span><div class="m-bar"><i style="width:${x.v}%"></i></div><span>${k+1}</span></div>`).join("")}
+    <div class="grid2" style="margin-top:16px">
+      <div style="display:grid;gap:10px"><h3>How to engage them</h3>${mot.slice(0,3).map(x=>`<p class="note"><span class="chip teal">${x.m.name}</span> ${x.m.engage}</p>`).join("")}</div>
+      <div style="display:grid;gap:10px"><h3>What can drain them</h3>${mot.slice(0,3).map(x=>`<p class="note"><span class="chip mid">${x.m.name}</span> ${x.m.drain}</p>`).join("")}
+      <p class="note">Lower draw: ${mot.slice(-2).map(x=>x.m.name).join(" and ")}. Roles built mainly around these may feel flat.</p></div>
+    </div>
+  </div>
+
+  <div class="panel"><p class="eyebrow">Layer 3</p><h2>Leadership capabilities</h2>
+    <p class="note" style="margin-top:6px">Self-rated frequency, 1 (rarely) to 5 (almost always).</p>
+    ${CAPS.map((c,i)=>{const v=p.c[i],[bl,bc]=band(v),f=v/10;return `<div class="cap"><h3>${c.name}</h3><span><span class="chip ${bc}">${bl}</span> <span class="note" style="font-variant-numeric:tabular-nums">${f.toFixed(1)}</span></span>
+      <div class="pips" aria-hidden="true">${[1,2,3,4,5].map(n=>`<i class="${f>=n-.25?"on":""}"></i>`).join("")}</div></div>`}).join("")}
+  </div>
+
+  <div class="panel focus"><p class="eyebrow">Where to focus</p><h2>Development priorities</h2>
+    ${caps.map(x=>`<div class="focus-item"><h3>${x.c.name} <span class="note">· ${(x.v/10).toFixed(1)}</span></h3>
+      <ol>${x.c.acts.map(a=>`<li>${a}</li>`).join("")}</ol><p class="qq">Coaching question: ${x.c.q}</p></div>`).join("")}
+    ${flags.length?`<h3 style="margin-top:6px">Style watch-outs</h3>${flags.map(f=>`<div class="flag"><b>${f[0]}.</b> ${f[1]}</div>`).join("")}`:""}
+  </div>
+
+  <div class="panel" style="display:grid;gap:10px"><h3>Debrief questions</h3>
+    <ol class="note" style="margin:0;padding-left:20px;display:grid;gap:4px">
+      <li>Which part of this profile feels most accurate? Which feels off, and why?</li>
+      <li>Where does your natural style help you most in your current role? Where does the role ask you to flex?</li>
+      <li>How well does your current role feed your top three drivers?</li>
+      <li>Which development priority would make the biggest difference in the next 90 days?</li>
+      <li>Who would see these patterns most clearly, and could you ask them?</li>
+    </ol>
+  </div>
+
+  <div class="panel" style="display:grid;gap:10px"><h3>Results code for team view</h3>
+    <p class="note">Send this code to your coach or facilitator. It holds only the name, role, and scores shown above.</p>
+    <div class="code" id="codeBox">${code}</div>
+    <div class="row"><button class="btn" type="button" id="copyCode">Copy code</button>${sample?"":`<button class="btn ghost" type="button" id="retake">Start a new assessment</button>`}<span class="note" id="copyMsg" role="status"></span></div>
+  </div>
+  <p class="note">Development use only. Self-report results reflect how a person sees themselves today and should be discussed, not treated as a verdict.</p>`;
+  document.getElementById("copyCode").onclick=()=>copyText(code,document.getElementById("codeBox"),document.getElementById("copyMsg"));
+  const rt=document.getElementById("retake");
+  if(rt)rt.onclick=()=>{A={};step=0;current=null;try{localStorage.removeItem("lep-answers");localStorage.removeItem("lep-result")}catch(e){}location.hash="assess";route()};
+}
+function copyText(txt,box,msg){
+  const sel=()=>{const r=document.createRange();r.selectNodeContents(box);const s=getSelection();s.removeAllRanges();s.addRange(r);msg.textContent="Selected. Press Ctrl+C or Cmd+C to copy."};
+  try{navigator.clipboard.writeText(txt).then(()=>msg.textContent="Copied",sel)}catch(e){sel()}
+}
+
+/* ===== TEAM VIEW ===== */
+function renderTeam(people){
+  const out=document.getElementById("teamOut");
+  if(!people.length){out.innerHTML="";return}
+  const ini=people.map(p=>initials(p.n));
+  const avg=arr=>arr.reduce((a,c)=>a+c,0)/arr.length;
+  // behavioral map: stagger dots that sit close together
+  const dimHtml=DIMS.map((d,di)=>{
+    const pts=people.map((p,i)=>({i,v:p.b[di]})).sort((a,b)=>a.v-b.v);let lastV=-99,lane=0;
+    pts.forEach(pt=>{lane=pt.v-lastV<7?(lane+1)%3:0;pt.lane=lane;lastV=pt.v});
+    return `<div class="tdim"><div class="dimhead"><h3>${d.name}</h3><span class="note">Team average ${Math.round(avg(people.map(p=>p.b[di])))}</span></div>
+      <div class="track"><div class="bar"></div><div class="mid"></div>${pts.map(pt=>`<div class="pdot" title="${esc(people[pt.i].n)}: ${pt.v}" style="left:${pt.v}%;top:${pt.lane*12}px">${esc(ini[pt.i])}</div>`).join("")}</div>
+      <div class="poles"><span>${d.low}</span><span>${d.high}</span></div></div>`}).join("");
+  const rms=people.map(p=>relMot(p.m));
+  const ranks=rms.map(r=>{const o=r.map((v,i)=>({i,v})).sort((a,b)=>b.v-a.v);const rk=[];o.forEach((x,k)=>rk[x.i]=k+1);return rk});
+  const capAvg=CAPS.map((_,ci)=>avg(people.map(p=>p.c[ci])));
+  // insights
+  const ins=[];
+  DIMS.forEach((d,di)=>{const v=people.map(p=>p.b[di]),mn=Math.min(...v),mx=Math.max(...v);
+    if(people.length>1&&mn>=55)ins.push([`Everyone leans ${d.high.toLowerCase()} on ${d.name}`,`Shared blind spot: ${d.t.high.r.charAt(0).toLowerCase()+d.t.high.r.slice(1)} Bring in a ${d.low.toLowerCase()} perspective on purpose.`]);
+    else if(people.length>1&&mx<=45)ins.push([`Everyone leans ${d.low.toLowerCase()} on ${d.name}`,`Shared blind spot: ${d.t.low.r.charAt(0).toLowerCase()+d.t.low.r.slice(1)} Bring in a ${d.high.toLowerCase()} perspective on purpose.`]);
+    else if(mx-mn>=45)ins.push([`Wide range on ${d.name} (${mn} to ${mx})`,`A source of both friction and balance. Agree on team norms for ${d.what.toLowerCase().replace(/\.$/,"")}`]);});
+  const lowCap=capAvg.map((v,i)=>({i,v})).sort((a,b)=>a.v-b.v);
+  ins.push([`Team development priority: ${CAPS[lowCap[0].i].name}`,`Lowest team average (${(lowCap[0].v/10).toFixed(1)}), followed by ${CAPS[lowCap[1].i].name} (${(lowCap[1].v/10).toFixed(1)}). Good candidates for a cohort workshop.`]);
+  const topCount=MOTS.map((_,mi)=>ranks.filter(r=>r[mi]<=3).length);const tm=topCount.indexOf(Math.max(...topCount));
+  ins.push([`Most shared driver: ${MOTS[tm].name}`,`In the top three for ${topCount[tm]} of ${people.length}. ${MOTS[tm].engage}`]);
+  CAPS.forEach((c,ci)=>{const v=people.map(p=>p.c[ci]),mx=Math.max(...v),mn=Math.min(...v);
+    if(people.length>1&&mx-mn>=14){ins.push([`Peer coaching opportunity in ${c.name}`,`${people[v.indexOf(mx)].n} rates ${(mx/10).toFixed(1)} and ${people[v.indexOf(mn)].n} rates ${(mn/10).toFixed(1)}. Consider pairing them.`])}});
+
+  out.innerHTML=`
+  <div class="roster">${people.map((p,i)=>`<span><i>${esc(ini[i])}</i>${esc(p.n)}${p.r?` <span class="note">· ${esc(p.r)}</span>`:""}</span>`).join("")}</div>
+  <div class="panel"><p class="eyebrow">Behavioral spread</p><h2>Where each person sits</h2><div class="tmap" style="margin-top:14px">${dimHtml}</div></div>
+  <div><p class="eyebrow">What to act on</p><h2 style="margin-bottom:12px">Team insights</h2><ul class="insights">${ins.map(x=>`<li><b>${esc(x[0])}</b>${esc(x[1])}</li>`).join("")}</ul></div>
+  <div class="panel"><p class="eyebrow">Motivational drivers</p><h2>Driver rank by person</h2><p class="note" style="margin:6px 0 10px">1 = strongest driver. Top three are highlighted.</p>
+    <div class="scroll"><table><thead><tr><th>Person</th>${MOTS.map(m=>`<th>${m.name}</th>`).join("")}</tr></thead>
+    <tbody>${people.map((p,pi)=>`<tr><td>${esc(p.n)}</td>${ranks[pi].map(r=>`<td class="${r<=3?"hi":""}">${r}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>
+  <div class="panel"><p class="eyebrow">Leadership capabilities</p><h2>Capability ratings</h2><p class="note" style="margin:6px 0 10px">Self-rated, 1 to 5. Growth priorities (below 3.4) are highlighted.</p>
+    <div class="scroll"><table><thead><tr><th>Capability</th>${people.map((p,i)=>`<th title="${esc(p.n)}">${esc(ini[i])}</th>`).join("")}<th>Team</th></tr></thead>
+    <tbody>${CAPS.map((c,ci)=>`<tr><td>${c.name}</td>${people.map(p=>{const v=p.c[ci];const k=band(v)[1];return `<td class="${k==="good"?"b-good":k==="warn"?"b-warn":""}">${(v/10).toFixed(1)}</td>`}).join("")}<td class="avg">${(capAvg[ci]/10).toFixed(1)}</td></tr>`).join("")}</tbody></table></div></div>`;
+}
+function buildTeam(){
+  const msg=document.getElementById("teamMsg"),lines=document.getElementById("teamCodes").value.split(/\s+/).filter(Boolean);
+  const people=[],bad=[];lines.forEach((l,i)=>{try{people.push(decode(l))}catch(e){bad.push(i+1)}});
+  msg.textContent=bad.length?`Skipped ${bad.length} code${bad.length>1?"s":""} that couldn't be read (entry ${bad.join(", ")}). Check they were copied in full.`:people.length?`${people.length} people loaded.`:"Paste at least one results code.";
+  renderTeam(people);
+}
+document.getElementById("teamBuild").onclick=buildTeam;
+document.getElementById("teamSample").onclick=()=>{document.getElementById("teamCodes").value=SAMPLES.map(encode).join("\n");buildTeam();document.getElementById("teamMsg").textContent="Example team loaded. These five leaders are fictional."};
+document.getElementById("teamMine").onclick=()=>{const t=document.getElementById("teamCodes");const c=encode(current);if(!t.value.includes(c))t.value=(t.value.trim()+"\n"+c).trim();buildTeam()};
+
+/* ===== ROUTING ===== */
+const VIEWS=["overview","assess","report","team"];
+function route(){
+  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"overview";
+  VIEWS.forEach(x=>document.getElementById("v-"+x).hidden=x!==v);
+  document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(v==="assess")renderStep();
+  if(v==="report")renderReport();
+  if(v==="team"){document.getElementById("teamMine").hidden=!current;if(!document.getElementById("teamCodes").value.trim())document.getElementById("teamSample").click()}
+  window.scrollTo(0,0);
+}
+load();addEventListener("hashchange",route);route();
+</script>

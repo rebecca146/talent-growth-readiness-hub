@@ -33,6 +33,32 @@ A project (`talent-growth-readiness-hub`, Supabase org `wsexzjjtuhvcjmneebtt`) i
 - a `resource-links` Edge Function that proxies Firecrawl search. Its `FIRECRAWL_API_KEY` secret is set directly in the Supabase dashboard (Project Settings > Edge Functions), not in this repo.
 - a `notify-lead` Edge Function that emails a new-lead notification via Resend. Its `RESEND_API_KEY` secret is set the same way. Sends from `onboarding@resend.dev` (Resend's sandbox sender) to rebecca@authentictalentedge.com; swap in a verified sending domain in Resend if a branded "from" address is wanted later.
 
+### Leadership Edge Profile tables (in progress)
+
+Added by `supabase/migrations/20261202170000_leadership_edge_profile.sql`, already applied to the project. These back the leadership and behavioral assessment (behavioral style, motivational drivers, leadership capabilities) for individual clients and cohorts.
+
+| Table | Holds | Who can access |
+|---|---|---|
+| `lep_cohorts` | A client group: `slug` (used in invite links, e.g. `acme-hipo-27`), `client_name`, `cohort_name`, `is_open` | Admins only |
+| `lep_responses` | One completed assessment: name, optional email and role, `instrument_version`, raw `answers`, and `behavior_scores` / `motivator_scores` / `capability_scores` (jsonb), `consent_at`. `cohort_id` is null for individual clients. | Admins can read and delete. Nobody can edit a response. |
+| `lep_admins` | Supabase Auth users allowed to read results | A signed-in user sees only their own row |
+
+The browser never writes to these tables directly. It calls two functions:
+
+- `lep_cohort_info(p_slug)` returns the client and cohort name for an **open** cohort, or nothing.
+- `lep_submit_response(...)` saves a response. It rejects missing consent, closed or unknown cohorts, and oversized payloads, and returns nothing.
+
+The Supabase security advisor flags both functions as "callable without signing in". That is intentional: they are the only public entry points, and they're written so they can't read data back.
+
+**Adding yourself as an admin** (once, after signing up through Supabase Auth): in the SQL editor, run
+
+```sql
+insert into public.lep_admins (user_id, email)
+select id, email from auth.users where email = 'you@example.com';
+```
+
+Deleting a cohort that still has responses is blocked on purpose. Delete or export its responses first.
+
 ## Building for production
 
 ```bash
