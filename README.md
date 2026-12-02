@@ -94,6 +94,8 @@ The group, tab, and open report are kept in the URL, so refreshing or bookmarkin
 - Site URL: `https://talent-growth-readiness-hub.netlify.app` (or the custom domain once DNS is connected)
 - Redirect URLs: add `https://talent-growth-readiness-hub.netlify.app/**` and `http://localhost:5173/**`
 
+To check how well each scale holds together and build norms from real responses, export a CSV and run `scripts/reporting/scale_reliability.py` (see `scripts/reporting/README.md`).
+
 Supabase's built-in email sender only allows a few sign-in emails per hour. That's fine for one coach. For more, connect a custom SMTP sender (Resend works) under Authentication > Emails.
 
 ## Building for production
