@@ -59,6 +59,23 @@ select id, email from auth.users where email = 'you@example.com';
 
 Deleting a cohort that still has responses is blocked on purpose. Delete or export its responses first.
 
+### Leadership Edge Profile page (`/leadership`)
+
+Code lives in `src/leadership/`:
+
+- `lepData.ts`: every statement, scale label, and piece of report text. **Bump `INSTRUMENT_VERSION` whenever you change, add, or reorder a statement.**
+- `lepScoring.ts`: scoring and interpretation (style name, driver ranking, capability bands, focus areas, watch-outs). Pure functions, reused by the admin view.
+- `LeadershipAssessment.tsx`: the participant flow (intro, about you and consent, three question sections, report).
+- `LeadershipReport.tsx`: the individual report.
+- `leadership.css`: styles, all scoped under `.lep`.
+
+Links:
+
+- Individual client: `/leadership`
+- Cohort member: `/leadership?c=<cohort slug>`. A closed or unknown slug shows a message and the assessment won't start.
+
+Unfinished answers are kept in the participant's browser, so they can close the tab and come back. On finish, the response is saved with `lep_submit_response`, then the `notify-leadership` Edge Function (source in `supabase/functions/notify-leadership/`) emails a summary to rebecca@authentictalentedge.com. It uses the same `RESEND_API_KEY` secret as `notify-lead`.
+
 ## Building for production
 
 ```bash
