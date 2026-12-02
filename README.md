@@ -112,4 +112,5 @@ Live on Netlify: https://talent-growth-readiness-hub.netlify.app
 
 - Deploy: `npx netlify-cli deploy --prod --build`
 - Env vars (`VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`) are set on the Netlify site directly.
-- A custom domain (`hub.authentictalentedge.com`) is configured on the Netlify side but not yet connected via DNS (domain is managed through Wix). To finish: add a CNAME record for host `hub` pointing to `talent-growth-readiness-hub.netlify.app` in Wix's DNS settings.
+- Custom domain: https://hub.authentictalentedge.com, via a CNAME record for host `hub` pointing to `talent-growth-readiness-hub.netlify.app` in Wix's DNS settings (the domain is managed through Wix).
+- A scheduled function, `netlify/functions/supabase-keepalive.mjs`, makes a small database request twice a day so Supabase doesn't pause the project for inactivity. See `netlify/functions/README.md`.
