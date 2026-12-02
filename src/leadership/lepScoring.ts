@@ -128,3 +128,89 @@ export function focusAreas(p: Profile) {
 
   return { priorities, watchOuts };
 }
+
+// ---------------------------------------------------------------------
+// Team / cohort analysis
+// ---------------------------------------------------------------------
+
+export interface TeamMember {
+  id: string;
+  name: string;
+  profile: Profile;
+}
+
+export interface TeamInsight {
+  title: string;
+  body: string;
+}
+
+const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+
+/** Plain-language observations about a group of two or more people. */
+export function teamInsights(team: TeamMember[]): TeamInsight[] {
+  if (team.length < 2) return [];
+  const out: TeamInsight[] = [];
+
+  // 1. Behavioral scales where everyone leans the same way, or where the spread is wide
+  for (const d of BEHAVIORS) {
+    const vals = team.map((t) => t.profile.behavior[d.key]);
+    const min = Math.min(...vals);
+    const max = Math.max(...vals);
+    if (min >= 55) {
+      out.push({
+        title: `Everyone leans ${d.labels.high.toLowerCase()} on ${d.name}`,
+        body: `Shared blind spot: ${lowerFirst(d.text.high.overused)} Bring in a ${d.labels.low.toLowerCase()} perspective on purpose.`,
+      });
+    } else if (max <= 45) {
+      out.push({
+        title: `Everyone leans ${d.labels.low.toLowerCase()} on ${d.name}`,
+        body: `Shared blind spot: ${lowerFirst(d.text.low.overused)} Bring in a ${d.labels.high.toLowerCase()} perspective on purpose.`,
+      });
+    } else if (max - min >= 45) {
+      out.push({
+        title: `Wide range on ${d.name} (${min} to ${max})`,
+        body: `A source of both friction and balance. Agree on team norms for ${lowerFirst(d.what).replace(/\.$/, '')}.`,
+      });
+    }
+  }
+
+  // 2. Lowest team-average capabilities
+  const capAvg = CAPABILITIES.map((c) => ({ c, avg: mean(team.map((t) => t.profile.capabilities[c.key])) })).sort((a, b) => a.avg - b.avg);
+  out.push({
+    title: `Team development priority: ${capAvg[0].c.name}`,
+    body: `Lowest team average (${capAvg[0].avg.toFixed(1)}), followed by ${capAvg[1].c.name} (${capAvg[1].avg.toFixed(1)}). Good candidates for a group workshop.`,
+  });
+
+  // 3. Most common top-three driver
+  const topCounts = MOTIVATORS.map((m) => ({
+    m,
+    n: team.filter((t) =>
+      rankMotivators(t.profile.motivators)
+        .slice(0, 3)
+        .some((x) => x.motivator.key === m.key),
+    ).length,
+  })).sort((a, b) => b.n - a.n);
+  out.push({
+    title: `Most shared driver: ${topCounts[0].m.name}`,
+    body: `In the top three for ${topCounts[0].n} of ${team.length}. ${topCounts[0].m.engage}`,
+  });
+
+  // 4. Big gaps in a capability: pair the strongest with the person who rated lowest
+  for (const c of CAPABILITIES) {
+    const sorted = [...team].sort((a, b) => a.profile.capabilities[c.key] - b.profile.capabilities[c.key]);
+    const lo = sorted[0];
+    const hi = sorted[sorted.length - 1];
+    if (hi.profile.capabilities[c.key] - lo.profile.capabilities[c.key] >= 1.4) {
+      out.push({
+        title: `Peer coaching opportunity in ${c.name}`,
+        body: `${hi.name} rates ${hi.profile.capabilities[c.key].toFixed(1)} and ${lo.name} rates ${lo.profile.capabilities[c.key].toFixed(1)}. Consider pairing them.`,
+      });
+    }
+  }
+
+  return out;
+}
+
+export function teamAverage(team: TeamMember[], key: CapabilityKey) {
+  return mean(team.map((t) => t.profile.capabilities[key]));
+}

@@ -141,3 +141,60 @@
   .lep-scale label { font-size: 11px; padding: 6px 2px; }
   .lep-mot { grid-template-columns: 6.2rem 1fr 1.3rem; }
 }
+
+/* ===================== Admin dashboard + team view ===================== */
+.lep-header.wide, .lep-main.wide { max-width: 1120px; }
+.lep-card.narrow { max-width: 460px; margin: 40px auto 0; width: 100%; }
+.lep-card.compact { padding: 18px 20px; gap: 12px; }
+.lep-card.flush { padding: 0; overflow: hidden; }
+.lep-btn.small { font-size: 14px; padding: 8px 14px; min-height: 38px; }
+.lep-btn.danger { color: #b42318; border-color: #f3c4c0; }
+.lep-btn.danger-solid { background: #b42318; }
+.lep-btn.danger-solid:hover { background: #8f1c13; }
+.lep code, .lep-code { font-family: Consolas, 'SFMono-Regular', monospace; font-size: 13px; }
+.lep-code { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; word-break: break-all; user-select: all; flex: 1; min-width: 0; }
+.lep-linkbtn { font: inherit; font-weight: 600; color: var(--blue); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+.lep-linkbtn:hover { text-decoration: underline; }
+
+.lep-admin-grid { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 24px; align-items: start; }
+.lep-group-main { display: grid; gap: 18px; min-width: 0; }
+.lep-group-title { font-size: 28px !important; }
+.lep-groups { padding: 18px; gap: 10px; position: sticky; top: 16px; }
+.lep-groups nav { display: grid; gap: 2px; }
+.lep-group { font: inherit; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; align-items: center; text-align: left; background: none; border: 0; border-radius: 8px; padding: 8px 10px; cursor: pointer; color: var(--ink); }
+.lep-group:hover { background: var(--bg); }
+.lep-group.active { background: var(--teal-soft); color: #1f6f65; font-weight: 600; }
+.lep-newcohort { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 12px; }
+
+.lep-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+.lep-tabs button { font: inherit; font-weight: 600; font-size: 14.5px; background: none; border: 0; border-bottom: 2px solid transparent; padding: 10px 14px; color: var(--muted); cursor: pointer; margin-bottom: -1px; }
+.lep-tabs button[aria-selected='true'] { color: var(--ink); border-bottom-color: var(--teal); }
+
+.lep-scroll { overflow-x: auto; }
+.lep-table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+.lep-table th, .lep-table td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: center; white-space: nowrap; }
+.lep-table th:first-child, .lep-table td:first-child { text-align: left; }
+.lep-table th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); font-weight: 700; }
+.lep-table tr:last-child td { border-bottom: 0; }
+.lep-table.people td, .lep-table.people th { text-align: left; }
+.lep-table td.hi { background: var(--teal-soft); color: #1f6f65; font-weight: 700; }
+.lep-table td.band-good { color: var(--good); font-weight: 600; }
+.lep-table td.band-warn { background: var(--warn-soft); color: var(--warn); font-weight: 700; }
+.lep-table td.avg { font-weight: 700; }
+
+.lep-roster { display: flex; flex-wrap: wrap; gap: 8px; }
+.lep-person { font: inherit; font-size: 13.5px; display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px 3px 3px; cursor: pointer; color: var(--ink); }
+.lep-person:hover { border-color: var(--teal); }
+.lep-person i, .lep-pdot { display: grid; place-items: center; border-radius: 50%; background: var(--blue); color: #fff; font-style: normal; font-weight: 700; }
+.lep-person i { width: 24px; height: 24px; font-size: 10.5px; }
+.lep-track.team { height: 54px; }
+.lep-track.team .bar { top: 25px; }
+.lep-track.team .mid { top: 17px; height: 20px; }
+.lep-pdot { position: absolute; width: 28px; height: 28px; margin-left: -14px; font-size: 10.5px; border: 2px solid #fff; }
+.lep-insights { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.lep-insights li { background: var(--bg); border-radius: 10px; padding: 12px 14px; display: grid; gap: 2px; font-size: 14.5px; }
+
+@media (max-width: 820px) {
+  .lep-admin-grid { grid-template-columns: 1fr; }
+  .lep-groups { position: static; }
+}

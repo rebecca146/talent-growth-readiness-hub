@@ -50,12 +50,13 @@ The browser never writes to these tables directly. It calls two functions:
 
 The Supabase security advisor flags both functions as "callable without signing in". That is intentional: they are the only public entry points, and they're written so they can't read data back.
 
-**Adding yourself as an admin** (once, after signing up through Supabase Auth): in the SQL editor, run
+**Admins.** Emails in `lep_admin_allowlist` become admins automatically the first time they sign in (`supabase/migrations/20261202190000_lep_admin_allowlist.sql`). rebecca@authentictalentedge.com is already on it. To add someone else, in the SQL editor run:
 
 ```sql
-insert into public.lep_admins (user_id, email)
-select id, email from auth.users where email = 'you@example.com';
+insert into public.lep_admin_allowlist (email) values ('name@example.com');
 ```
+
+If that person has already signed in once, also run the backfill `insert` at the bottom of that migration.
 
 Deleting a cohort that still has responses is blocked on purpose. Delete or export its responses first.
 
@@ -75,6 +76,25 @@ Links:
 - Cohort member: `/leadership?c=<cohort slug>`. A closed or unknown slug shows a message and the assessment won't start.
 
 Unfinished answers are kept in the participant's browser, so they can close the tab and come back. On finish, the response is saved with `lep_submit_response`, then the `notify-leadership` Edge Function (source in `supabase/functions/notify-leadership/`) emails a summary to rebecca@authentictalentedge.com. It uses the same `RESEND_API_KEY` secret as `notify-lead`.
+
+### Coach dashboard (`/leadership/admin`)
+
+Code lives in `src/leadership/admin/`. Sign in with an emailed link (Supabase Auth, no password). What it does:
+
+- **Groups:** all responses, individual clients, or one cohort, with counts.
+- **Cohorts:** create one (the link name is generated from the client and cohort names and can be edited), copy its invite link, close it to stop new responses, or reopen it.
+- **People:** each response with role, program, style pattern, and date. Click a name for the full report. Responses can be deleted from the report page (two-step confirm).
+- **Team view:** for any group of two or more. Shows where each person sits on the four style scales, team insights (shared blind spots, wide ranges, the team's development priority, most shared driver, peer-coaching pairs), driver ranks, and capability ratings.
+- **Export CSV:** the selected group, one row per person: details, style pattern, all scores, and all 59 raw answers.
+
+The group, tab, and open report are kept in the URL, so refreshing or bookmarking returns to the same view.
+
+**One-time Supabase Auth setup** (Authentication > URL Configuration in the dashboard), or the sign-in link may send you to the wrong address:
+
+- Site URL: `https://talent-growth-readiness-hub.netlify.app` (or the custom domain once DNS is connected)
+- Redirect URLs: add `https://talent-growth-readiness-hub.netlify.app/**` and `http://localhost:5173/**`
+
+Supabase's built-in email sender only allows a few sign-in emails per hour. That's fine for one coach. For more, connect a custom SMTP sender (Resend works) under Authentication > Emails.
 
 ## Building for production
 
