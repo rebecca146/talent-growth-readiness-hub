@@ -34,7 +34,7 @@ export default function LeadershipReport({ name, role, date, profile }: Props) {
         {role && <p className="lep-lede">{role}</p>}
         <p className="lep-arch">{archetype(profile.behavior)}</p>
         <p className="lep-muted">
-          Primary style pattern, named for the two scales furthest from the midpoint. Top drivers:{' '}
+          Your primary style pattern, named for the two scales where you lean furthest from the middle. Your top drivers:{' '}
           <strong>{top3.map((m) => m.motivator.name).join(', ')}</strong>.
         </p>
       </section>
@@ -70,15 +70,15 @@ export default function LeadershipReport({ name, role, date, profile }: Props) {
                 </div>
                 <div className="lep-trio">
                   <div>
-                    <b>Strengths</b>
+                    <b>Your strengths</b>
                     {t.strengths}
                   </div>
                   <div>
-                    <b>When overused</b>
+                    <b>When you overuse it</b>
                     {t.overused}
                   </div>
                   <div>
-                    <b>Stretch</b>
+                    <b>Your stretch</b>
                     {t.stretch}
                   </div>
                 </div>
@@ -110,11 +110,11 @@ export default function LeadershipReport({ name, role, date, profile }: Props) {
         </div>
         <div className="lep-two">
           <div>
-            <h3>What engages you</h3>
+            <h3>What fuels you</h3>
             {top3.map((m) => (
               <p className="lep-small" key={m.motivator.key}>
                 <span className="lep-chip teal">{m.motivator.name}</span>
-                {m.motivator.engage}
+                {m.motivator.fuels}
               </p>
             ))}
           </div>
@@ -127,7 +127,7 @@ export default function LeadershipReport({ name, role, date, profile }: Props) {
               </p>
             ))}
             <p className="lep-small">
-              Lower draw: {bottom2.map((m) => m.motivator.name).join(' and ')}. Roles built mainly around these may feel flat.
+              Your lower draws are {bottom2.map((m) => m.motivator.name).join(' and ')}. A role built mainly around these may feel flat to you.
             </p>
           </div>
         </div>
@@ -139,7 +139,7 @@ export default function LeadershipReport({ name, role, date, profile }: Props) {
           <p className="lep-eyebrow">Layer 3</p>
           <h2>Leadership capabilities</h2>
         </div>
-        <p className="lep-small">Self-rated frequency, from 1 (rarely) to 5 (almost always).</p>
+        <p className="lep-small">How often you said you practice each one, from 1 (rarely) to 5 (almost always).</p>
         <div>
           {CAPABILITIES.map((c) => {
             const v = profile.capabilities[c.key];
@@ -185,7 +185,7 @@ export default function LeadershipReport({ name, role, date, profile }: Props) {
         ))}
         {watchOuts.length > 0 && (
           <>
-            <h3 style={{ marginTop: 8 }}>Style watch-outs</h3>
+            <h3 style={{ marginTop: 8 }}>Watch-outs for your style</h3>
             {watchOuts.map((w) => (
               <div className="lep-watch" key={w.title}>
                 <strong>{w.title}.</strong> {w.body}

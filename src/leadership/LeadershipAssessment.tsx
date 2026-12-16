@@ -222,9 +222,30 @@ export default function LeadershipAssessment() {
             <section className="lep-card">
               <p className="lep-eyebrow">Leadership Edge Profile</p>
               <h1>How you lead, what drives you, and where to grow next</h1>
+              {/* Purpose and what to expect, shown before anyone starts */}
               <p className="lep-lede">
-                About 15 minutes and 59 statements in three parts. You'll see your full report as soon as you finish.
+                The Leadership Edge Profile is a development tool from Authentic Talent Edge. It gives you a clear picture of your natural leadership style, what
+                energizes you at work, and which leadership habits are strongest today, so you and your coach can decide where to focus your growth next.
               </p>
+              <h3>What to expect</h3>
+              <ul className="lep-list">
+                <li>
+                  <strong>About 15 minutes.</strong> You'll rate 59 short statements in three parts. Your progress saves in this browser, so you can pause and come
+                  back.
+                </li>
+                <li>
+                  <strong>Your report right away.</strong> When you finish, you'll see your full results, including your style, your top drivers, and two development
+                  priorities with practical next steps.
+                </li>
+                <li>
+                  <strong>A debrief conversation.</strong> Your coach will walk through the results with you and help turn them into a plan.
+                </li>
+                <li>
+                  <strong>For development only.</strong> Results go to you and your Authentic Talent Edge coach. They are never used for hiring or promotion
+                  decisions.
+                  {cohort.status === 'open' && ' Because you are part of a group program, your sponsor may see a combined team summary, not your individual report.'}
+                </li>
+              </ul>
               <div className="lep-layers">
                 <div className="lep-layer">
                   <span className="lep-small">Part 1 · 20 statements</span>

@@ -10,10 +10,14 @@ export const INSTRUMENT_VERSION = 'lep-1.0';
 
 export type Pole = 'low' | 'mid' | 'high';
 
+// Report text for one end of a behavior scale. strengths, overused and stretch
+// appear in the participant's own report, so they speak to the reader as "you".
+// blindSpot is coach-facing wording used in the team view (high and low only).
 export interface PoleText {
   strengths: string;
   overused: string;
   stretch: string;
+  blindSpot?: string;
 }
 
 export interface BehaviorDimension {
@@ -30,8 +34,12 @@ export interface Motivator {
   key: 'achievement' | 'autonomy' | 'influence' | 'mastery' | 'stability' | 'purpose' | 'connection';
   name: string;
   items: string[];
-  engage: string;
+  /** Participant voice: what helps you do your best work. */
+  fuels: string;
+  /** Participant voice: what can drain you. */
   drain: string;
+  /** Coach/manager voice: how to engage someone with this driver (team view). */
+  coachTip: string;
 }
 
 export interface Capability {
@@ -57,18 +65,20 @@ export const BEHAVIORS: BehaviorDimension[] = [
     ],
     text: {
       high: {
-        strengths: 'Moves groups to decisions, comfortable with conflict, clear about expectations.',
-        overused: 'Can overrun quieter voices or decide before others are bought in.',
+        strengths: 'You move groups to decisions, handle conflict comfortably, and are clear about what you expect.',
+        overused: 'You can overrun quieter voices or decide before others are bought in.',
+        blindSpot: 'Can overrun quieter voices or decide before others are bought in.',
         stretch: 'Ask two questions before offering your view in meetings this month.',
       },
       low: {
-        strengths: 'Builds buy-in, creates psychological safety, brings others into decisions.',
-        overused: 'May delay hard calls or soften feedback until it loses its point.',
+        strengths: 'You build buy-in, create psychological safety, and bring others into decisions.',
+        overused: 'You may delay hard calls or soften feedback until it loses its point.',
+        blindSpot: 'May delay hard calls or soften feedback until it loses its point.',
         stretch: 'Lead with your recommendation, then invite challenge.',
       },
       mid: {
-        strengths: 'Shifts between leading from the front and building consensus as the situation needs.',
-        overused: "Others may not know which mode you're in.",
+        strengths: 'You shift between leading from the front and building consensus as the situation needs.',
+        overused: "Others may not always know which mode you're in.",
         stretch: "Say whether you're deciding, consulting, or delegating before each discussion.",
       },
     },
@@ -87,18 +97,20 @@ export const BEHAVIORS: BehaviorDimension[] = [
     ],
     text: {
       high: {
-        strengths: 'Builds rapport fast, energizes teams, persuades through relationships.',
-        overused: 'Can talk through ideas others need to see written down, and may overcommit.',
+        strengths: 'You build rapport fast, energize teams, and persuade through relationships.',
+        overused: 'You may talk through ideas others need to see in writing, and you can overcommit.',
+        blindSpot: 'Can talk through ideas others need to see written down, and may overcommit.',
         stretch: 'Follow key conversations with a two-line written recap.',
       },
       low: {
-        strengths: 'Thoughtful, precise communication. A strong listener who stays focused.',
-        overused: 'Visibility and influence can lag behind actual contribution.',
+        strengths: 'You communicate thoughtfully and precisely, listen well, and stay focused.',
+        overused: 'Your visibility and influence can lag behind what you actually contribute.',
+        blindSpot: 'Visibility and influence can lag behind actual contribution.',
         stretch: "Share one work-in-progress idea each week before it's polished.",
       },
       mid: {
-        strengths: 'Reads the room and moves between social energy and focused work.',
-        overused: 'May default to whichever mode is easier instead of what the moment needs.',
+        strengths: 'You read the room and move between social energy and focused work.',
+        overused: 'You may default to whichever mode is easier instead of what the moment needs.',
         stretch: 'Before key meetings, decide whether to lead the energy or hold back and listen.',
       },
     },
@@ -117,18 +129,20 @@ export const BEHAVIORS: BehaviorDimension[] = [
     ],
     text: {
       high: {
-        strengths: 'Creates momentum, thrives in change, acts quickly.',
-        overused: 'Can start more than the team can finish and cause change fatigue in others.',
+        strengths: 'You create momentum, thrive in change, and act quickly.',
+        overused: 'You can start more than your team can finish and leave others with change fatigue.',
+        blindSpot: 'Can start more than the team can finish and cause change fatigue in others.',
         stretch: 'Before launching a new priority, name what stops.',
       },
       low: {
-        strengths: 'Consistent and dependable. Sees work through and steadies others during change.',
-        overused: 'May slow necessary change or stay too long in deliberation.',
+        strengths: "You're consistent and dependable. You see work through and steady others during change.",
+        overused: 'You may slow necessary change or stay too long in deliberation.',
+        blindSpot: 'May slow necessary change or stay too long in deliberation.',
         stretch: 'Set a decision deadline when you start evaluating options.',
       },
       mid: {
-        strengths: 'Balances momentum with follow-through.',
-        overused: 'May not push hard enough in a crisis or hold steady enough in chaos.',
+        strengths: 'You balance momentum with follow-through.',
+        overused: 'You may not push hard enough in a crisis or hold steady enough in chaos.',
         stretch: 'Notice which way pressure pulls you and decide on purpose.',
       },
     },
@@ -147,18 +161,20 @@ export const BEHAVIORS: BehaviorDimension[] = [
     ],
     text: {
       high: {
-        strengths: 'High standards, reliable systems, less risk and rework.',
-        overused: 'Can over-manage details or slow down waiting for certainty.',
+        strengths: 'You hold high standards and build reliable systems that cut risk and rework.',
+        overused: 'You can over-manage details or slow down waiting for certainty.',
+        blindSpot: 'Can over-manage details or slow down waiting for certainty.',
         stretch: "Agree on what 'good enough' means with your team before work starts.",
       },
       low: {
-        strengths: 'Comfortable with ambiguity, improvises well, sees the big picture.',
-        overused: 'Details and handoffs can slip, and others may lack clarity.',
+        strengths: "You're comfortable with ambiguity, improvise well, and see the big picture.",
+        overused: 'Details and handoffs can slip, and others may not get the clarity they need.',
+        blindSpot: 'Details and handoffs can slip, and others may lack clarity.',
         stretch: 'Partner with a detail-minded colleague on handoffs and write decisions down.',
       },
       mid: {
-        strengths: "Applies structure where it matters and flexes where it doesn't.",
-        overused: 'Standards may vary with mood or workload.',
+        strengths: "You apply structure where it matters and flex where it doesn't.",
+        overused: 'Your standards may shift with your mood or workload.',
         stretch: 'Name the two or three non-negotiable standards for your team.',
       },
     },
@@ -170,50 +186,57 @@ export const MOTIVATORS: Motivator[] = [
     key: 'achievement',
     name: 'Achievement',
     items: ['Hitting an ambitious goal I set for myself.', 'Seeing clear, measurable results from my work.', 'Outperforming a target or a competitor.'],
-    engage: 'Set stretch targets and keep progress visible. Celebrate wins with numbers.',
-    drain: 'Vague goals and no scoreboard.',
+    fuels: 'You do your best work with stretch targets and visible progress. Ask for clear goals and a way to track your wins.',
+    drain: 'Vague goals with no way to see your progress.',
+    coachTip: 'Set stretch targets and keep progress visible. Celebrate wins with numbers.',
   },
   {
     key: 'autonomy',
     name: 'Autonomy',
     items: ['Deciding for myself how to get the work done.', 'Working with minimal check-ins or approvals.', 'Owning my own schedule and priorities.'],
-    engage: 'Agree on outcomes, then step back from the how.',
-    drain: 'Close oversight and approvals on small things.',
+    fuels: 'You thrive when you agree on the outcome and then own how you get there.',
+    drain: 'Close oversight and needing approval on small things.',
+    coachTip: 'Agree on outcomes, then step back from the how.',
   },
   {
     key: 'influence',
     name: 'Influence',
     items: ['Shaping decisions that affect the wider organization.', 'Being in the room where strategy is set.', 'Having my ideas recognized and adopted.'],
-    engage: 'Include them in decision forums and give them a visible initiative to own.',
-    drain: "Learning about decisions after they're made.",
+    fuels: "You're energized by a seat where decisions get made and a visible initiative to own.",
+    drain: "Hearing about decisions after they're made.",
+    coachTip: 'Include them in decision forums and give them a visible initiative to own.',
   },
   {
     key: 'mastery',
     name: 'Mastery',
     items: ['Learning a new skill or field from scratch.', 'Becoming the go-to expert in something.', 'Solving a complex problem nobody has cracked yet.'],
-    engage: 'Offer complex problems, learning budget, and expert-level projects.',
-    drain: 'Repetitive work with no learning curve.',
+    fuels: 'You light up with complex problems, room to learn, and work that builds deep expertise.',
+    drain: 'Repetitive work with nothing new to learn.',
+    coachTip: 'Offer complex problems, learning budget, and expert-level projects.',
   },
   {
     key: 'stability',
     name: 'Stability',
     items: ["Knowing clearly what's expected of me.", 'Having a predictable path and steady role.', 'Working in an environment without sudden surprises.'],
-    engage: "Be clear about expectations, timelines, and what's changing and why.",
+    fuels: "You're at your best with clear expectations, realistic timelines, and early notice of what's changing and why.",
     drain: 'Sudden pivots and unclear roles.',
+    coachTip: "Be clear about expectations, timelines, and what's changing and why.",
   },
   {
     key: 'purpose',
     name: 'Purpose',
     items: ['Knowing my work makes a real difference for people.', 'Working for a mission I believe in.', 'Making choices that match my personal values.'],
-    engage: 'Connect each assignment to the mission and the people it serves.',
-    drain: 'Work that feels disconnected from impact.',
+    fuels: "You're fueled by seeing how your work connects to the mission and the people it serves.",
+    drain: 'Work that feels disconnected from its impact.',
+    coachTip: 'Connect each assignment to the mission and the people it serves.',
   },
   {
     key: 'connection',
     name: 'Connection',
     items: ['Being part of a close, trusting team.', 'Collaborating with people I enjoy.', 'Feeling that I belong where I work.'],
-    engage: 'Build in team time and collaborative projects. Protect trust.',
-    drain: 'Isolation or constant conflict.',
+    fuels: 'You do your best work on a close, trusting team with real time to collaborate.',
+    drain: 'Working in isolation or amid constant conflict.',
+    coachTip: 'Build in team time and collaborative projects. Protect trust.',
   },
 ];
 

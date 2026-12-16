@@ -117,14 +117,14 @@ export function focusAreas(p: Profile) {
   const watchOuts: WatchOut[] = [];
   const add = (cond: boolean, title: string, body: string) => cond && watchOuts.push({ title, body });
 
-  add(pace >= 65 && structure <= 40, 'Ideas may outrun follow-through', 'High urgency with a flexible style can leave loose ends. Pair new initiatives with a named owner and a check-in date.');
-  add(command >= 65 && connection <= 40, 'Directness may land as abrupt', 'A direct, reserved style can read as cold. Add context and the reason behind a request before the ask.');
-  add(command <= 35, 'Hard calls may wait too long', 'A collaborative style is a strength until a decision stalls. Set a deadline for consensus, then decide.');
-  add(structure >= 65 && pace <= 40, 'Certainty can slow decisions', "High standards with a steady pace may hold decisions for more data. Agree on what's enough to act.");
-  add(connection >= 65 && structure <= 40, 'Relationships strong, details at risk', 'Energy and rapport may outpace documentation. Close loops in writing.');
-  add(command >= 65 && developing < 3.4, 'Doing instead of developing', 'A directive style and low delegation together often mean the leader becomes the bottleneck.');
-  add(top3.includes('autonomy') && developing < 3.4, 'Independence may crowd out coaching', "A strong pull toward autonomy can mean less time invested in others' growth.");
-  add(top3.includes('stability') && pace <= 40, 'Change may feel costly', 'Stability as a top driver with a steady pace means change initiatives need clear plans and timelines to stay energizing.');
+  add(pace >= 65 && structure <= 40, 'Your ideas may outrun follow-through', 'With high urgency and a flexible style, you can leave loose ends. Pair each new initiative with a named owner and a check-in date.');
+  add(command >= 65 && connection <= 40, 'Your directness may land as abrupt', 'Your direct, reserved style can read as cold to others. Share context and the reason behind a request before you make the ask.');
+  add(command <= 35, 'Hard calls may wait too long', 'Your collaborative style is a strength until a decision stalls. Set a deadline for consensus, then make the call.');
+  add(structure >= 65 && pace <= 40, 'Waiting for certainty can slow you down', "With high standards and a steady pace, you may hold decisions for more data. Agree up front on what's enough to act.");
+  add(connection >= 65 && structure <= 40, 'Strong relationships, details at risk', 'Your energy and rapport may outpace your documentation. Close loops in writing.');
+  add(command >= 65 && developing < 3.4, 'Doing instead of developing', 'With a directive style and less time spent developing others, you can become the bottleneck. Hand off one decision you usually keep.');
+  add(top3.includes('autonomy') && developing < 3.4, 'Independence may crowd out coaching', "Your strong pull toward autonomy can leave less time for investing in others' growth.");
+  add(top3.includes('stability') && pace <= 40, 'Change may feel costly to you', 'With stability as a top driver and a steady pace, change is easier for you when it comes with a clear plan and timeline. Ask for both.');
 
   return { priorities, watchOuts };
 }
@@ -145,6 +145,8 @@ export interface TeamInsight {
 }
 
 const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+// "a" or "an" before a word, e.g. "an expressive perspective"
+const withArticle = (w: string) => (/^[aeiou]/i.test(w) ? 'an ' : 'a ') + w;
 
 /** Plain-language observations about a group of two or more people. */
 export function teamInsights(team: TeamMember[]): TeamInsight[] {
@@ -159,12 +161,12 @@ export function teamInsights(team: TeamMember[]): TeamInsight[] {
     if (min >= 55) {
       out.push({
         title: `Everyone leans ${d.labels.high.toLowerCase()} on ${d.name}`,
-        body: `Shared blind spot: ${lowerFirst(d.text.high.overused)} Bring in a ${d.labels.low.toLowerCase()} perspective on purpose.`,
+        body: `Shared blind spot: ${lowerFirst(d.text.high.blindSpot ?? d.text.high.overused)} Bring in ${withArticle(d.labels.low.toLowerCase())} perspective on purpose.`,
       });
     } else if (max <= 45) {
       out.push({
         title: `Everyone leans ${d.labels.low.toLowerCase()} on ${d.name}`,
-        body: `Shared blind spot: ${lowerFirst(d.text.low.overused)} Bring in a ${d.labels.high.toLowerCase()} perspective on purpose.`,
+        body: `Shared blind spot: ${lowerFirst(d.text.low.blindSpot ?? d.text.low.overused)} Bring in ${withArticle(d.labels.high.toLowerCase())} perspective on purpose.`,
       });
     } else if (max - min >= 45) {
       out.push({
@@ -192,7 +194,7 @@ export function teamInsights(team: TeamMember[]): TeamInsight[] {
   })).sort((a, b) => b.n - a.n);
   out.push({
     title: `Most shared driver: ${topCounts[0].m.name}`,
-    body: `In the top three for ${topCounts[0].n} of ${team.length}. ${topCounts[0].m.engage}`,
+    body: `In the top three for ${topCounts[0].n} of ${team.length}. ${topCounts[0].m.coachTip}`,
   });
 
   // 4. Big gaps in a capability: pair the strongest with the person who rated lowest
